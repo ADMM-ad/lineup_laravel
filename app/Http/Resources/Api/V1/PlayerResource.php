@@ -21,10 +21,12 @@ class PlayerResource extends JsonResource
             'jersey_number' => $this->jersey_number,
             'positions_summary' => $this->whenLoaded('lineupSlots', function () {
                 return $this->lineupSlots
+                    ->sortBy(fn (LineupSlot $slot) => $slot->pivot?->priority_order ?? PHP_INT_MAX)
                     ->unique(fn (LineupSlot $slot) => $slot->role_code->value)
                     ->values()
                     ->map(fn (LineupSlot $slot) => [
                         'role_code' => $slot->role_code->value,
+                        'priority_order' => $slot->pivot?->priority_order,
                         'zone' => $slot->role_code->zone(),
                         'colors' => $slot->role_code->colors(),
                     ]);

@@ -12,7 +12,7 @@ class PlayerRepository
     {
         return Player::query()
             ->where('team_id', $team->id)
-            ->with(['lineupSlots:id,lineup_id,role_code'])
+            ->with(['lineupSlots' => fn ($q) => $q->select(['lineup_slots.id', 'lineup_slots.lineup_id', 'lineup_slots.role_code'])->orderBy('lineup_slot_players.priority_order')])
             ->orderBy('jersey_number')
             ->orderBy('id')
             ->cursorPaginate($perPage);
@@ -20,7 +20,7 @@ class PlayerRepository
 
     public function loadWithPositionSummary(Player $player): Player
     {
-        return $player->loadMissing(['lineupSlots:id,lineup_id,role_code']);
+        return $player->loadMissing(['lineupSlots' => fn ($q) => $q->select(['lineup_slots.id', 'lineup_slots.lineup_id', 'lineup_slots.role_code'])->orderBy('lineup_slot_players.priority_order')]);
     }
 
     /**

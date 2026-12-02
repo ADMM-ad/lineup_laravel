@@ -6,6 +6,8 @@ enum PositionCode: string
 {
     case GK = 'GK';
     case CB = 'CB';
+    case LCB = 'LCB';
+    case RCB = 'RCB';
     case LB = 'LB';
     case RB = 'RB';
     case DMF = 'DMF';
@@ -25,7 +27,7 @@ enum PositionCode: string
     {
         return match ($this) {
             self::GK => 'goalkeeper',
-            self::CB, self::LB, self::RB => 'defender',
+            self::CB, self::LCB, self::RCB, self::LB, self::RB => 'defender',
             self::DMF, self::CMF, self::LMF, self::RMF, self::AMF => 'midfielder',
             self::LWF, self::RWF, self::SS, self::CF => 'forward',
         };
